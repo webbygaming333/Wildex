@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WILDEX</title>
+
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+</head>
+
+<body>
+
+    <h1 id="animalname">LOADING...</h1>
+
+    <h2 id="scientificname"></h2>
+
+    <img id="animalimage" src="" alt="Animal">
+
+    <div class="animal-section">
+        <h2>HABITAT</h2>
+        <p id="animalhabitat"></p>
+    </div>
+
+    <div class="animal-section">
+        <h2>DIET</h2>
+        <p id="animaldiet"></p>
+    </div>
+
+    <div class="animal-section">
+        <h2>SIZE</h2>
+        <p id="animalsize"></p>
+    </div>
+
+    <div class="animal-section">
+        <h2 id="identificationtitle">IDENTIFICATION</h2>
+        <p id="animalidentification"></p>
+    </div>
+
+    <div class="animal-section">
+        <h2>FACTS</h2>
+        <p id="animalfacts"></p>
+    </div>
+
+
+<script>
+
+async function loadAnimal() {
+
+    try {
+
+        /* Get the animal name from the URL */
+        const params = new URLSearchParams(window.location.search);
+        const animalKey = params.get("animal");
+
+        if (!animalKey) {
+            showError();
+            return;
+        }
+
+        /* Load the animal database */
+        const response = await fetch("animals.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load animals.json");
+        }
+
+        const animals = await response.json();
+
+        /* Find the requested animal */
+        let animal = null;
+
+for (const category of Object.values(animals)) {
+    if (category && category[animalKey]) {
+        animal = category[animalKey];
+        break;
+    }
+}
+
+        if (!animal) {
+            showError();
+            return;
+        }
+
+        /* Animal name */
+        document.getElementById("animalname").textContent =
+            animal.name.toUpperCase();
+
+        /* Scientific name */
+        document.getElementById("scientificname").textContent =
+            animal.scientificName;
+
+        /*
+ * IMAGE
+ * Load the image from the same server as this page.
+ * Retry a few times in case the preview server is slow.
+ */
+
+const image = document.getElementById("animalimage");
+
+const imagePath = String(animal.image).replace(/^\.?\//, "");
+const imageUrl = new URL(imagePath, window.location.href).href;
+
+image.alt = animal.name;
+
+async function loadImage() {
+    for (let attempt = 1; attempt <= 5; attempt++) {
+        try {
+            const response = await fetch(
+                imageUrl + "?v=" + Date.now(),
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Image returned " + response.status);
+            }
+
+            const blob = await response.blob();
+            image.src = URL.createObjectURL(blob);
+
+            return;
+        } catch (error) {
+            console.log(
+                "Image load attempt " + attempt + " failed:",
+                error
+            );
+
+            if (attempt < 5) {
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+        }
+    }
+
+    image.alt = "IMAGE NOT FOUND: " + animal.image;
+}
+
+loadImage();
+
+        /* Information */
+        document.getElementById("animalhabitat").textContent =
+            animal.habitat || "";
+
+        document.getElementById("animaldiet").textContent =
+            animal.diet || "";
+
+        document.getElementById("animalsize").textContent =
+            animal.size || "";
+
+        document.getElementById("animalidentification").textContent =
+            animal.identification || "";
+
+        document.getElementById("animalfacts").textContent =
+            animal.facts || "";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        showError();
+
+    }
+
+}
+
+
+function showError() {
+
+    document.getElementById("animalname").textContent =
+        "ANIMAL NOT FOUND";
+
+    document.getElementById("scientificname").textContent = "";
+
+    document.getElementById("animalimage").alt =
+        "Animal";
+
+}
+
+
+/* Start */
+loadAnimal();
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+</html>

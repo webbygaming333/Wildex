@@ -1,0 +1,1931 @@
+/* =========================================================
+   WILDEX — CLEAN MASTER STYLESHEET
+   ========================================================= */
+
+
+/* =========================================================
+   FONT
+   ========================================================= */
+
+@font-face {
+    font-family: "WildexFont";
+    src: url("Bungee-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    color: #ffffff;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    background:
+        linear-gradient(
+            rgba(5, 45, 20, 0.28),
+            rgba(5, 45, 20, 0.28)
+        ),
+        url("Junglebackground.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* =========================================================
+   GENERAL
+   ========================================================= */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:active,
+a:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================================================
+   TITLE FOUNDATION
+   ========================================================= */
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   HOME PAGE
+   ========================================================= */
+
+
+/* -------------------------
+   MAIN WILDEX LOGO
+   ------------------------- */
+
+/* -------------------------
+   HOME TAGLINE
+   ------------------------- */
+
+body > h3 {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 14px auto 0;
+    padding: 0 12px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: bold;
+
+    line-height: 1.15;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 1px #000000;
+
+    text-shadow:
+        0 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================================
+   HOME BUTTONS
+   ========================================================= */
+
+#discover,
+#scan,
+#mywildex {
+    display: block;
+
+    width: 84%;
+    max-width: 560px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    padding: 19px 12px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #07552d 0%,
+            #064321 100%
+        );
+
+    color: #ffffff;
+
+    border: 4px solid #071b0e;
+    border-radius: 24px;
+
+    font-family: "WildexFont";
+    font-size: clamp(25px, 7vw, 40px);
+    font-weight: normal;
+
+    line-height: 1;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 8px 0 #173524,
+        0 12px 18px rgba(0, 0, 0, 0.35),
+        inset 0 2px 0 rgba(255,255,255,0.12);
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease;
+}
+
+#discover {
+    margin-top: 70px;
+}
+
+#scan,
+#mywildex {
+    margin-top: 28px;
+}
+
+#discover:active,
+#scan:active,
+#mywildex:active {
+    transform: translateY(6px);
+
+    box-shadow:
+        0 2px 0 #173524,
+        0 5px 10px rgba(0,0,0,0.25);
+}
+
+
+/* =========================================================
+   ROUND NAVIGATION
+   ========================================================= */
+
+.round-nav {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 4px solid #9b6a3b;
+
+    background:
+        radial-gradient(
+            circle,
+            #b76b32 0%,
+            #8b451f 45%,
+            #63300f 75%,
+            #40200c 100%
+        );
+
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 5px 0 rgba(40,25,10,0.6),
+        inset 0 0 0 2px rgba(255,255,255,0.15);
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-button,
+#backtomammals {
+    display: block;
+
+    width: fit-content;
+
+    margin: 35px auto;
+
+    padding: 12px 24px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 12px;
+
+    font-family: "WildexFont";
+    font-size: 18px;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,0.4);
+}
+
+
+/* =========================================================
+   DISCOVERY PAGE
+   ========================================================= */
+
+#discovertitle {
+    display: block;
+
+    width: calc(100% - 20px);
+    max-width: 800px;
+
+    margin: 30px auto 12px;
+    padding: 0;
+
+    font-family: "WildexFont";
+    font-size: clamp(43px, 12vw, 72px);
+    font-weight: normal;
+
+    line-height: 0.95;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 4px 0 #000000,
+        0 7px 12px rgba(0,0,0,0.4);
+}
+
+#discoversubtitle {
+    width: calc(100% - 24px);
+    max-width: 700px;
+
+    margin: 0 auto 28px;
+    padding: 0;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: bold;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 1px #000000;
+
+    text-shadow:
+        0 3px 5px rgba(0,0,0,0.45);
+}
+
+
+/* Discovery section headings */
+
+.discover-heading {
+    width: 94%;
+    max-width: 700px;
+
+    margin: 38px auto 20px;
+
+    font-family: "WildexFont";
+    font-size: clamp(27px, 7vw, 42px);
+    font-weight: normal;
+
+    line-height: 1;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 4px 7px rgba(0,0,0,0.4);
+}
+
+
+/* =========================================================
+   ALL WILDLIFE BUTTON
+   ========================================================= */
+
+.discover-all {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 86%;
+    max-width: 600px;
+
+    margin: 30px auto;
+
+    padding: 22px 18px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 4px solid #000000;
+    border-radius: 20px;
+
+    font-family: "WildexFont";
+    font-size: clamp(22px, 6vw, 28px);
+
+    line-height: 1.1;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 6px 0 rgba(0,0,0,0.35);
+}
+
+.discover-all small {
+    margin-top: 9px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.3;
+
+    -webkit-text-stroke: 0;
+}
+
+
+/* =========================================================
+   DISCOVERY GRID
+   ========================================================= */
+
+.discover-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    width: 90%;
+    max-width: 650px;
+
+    margin: 0 auto 30px;
+}
+
+.discover-card {
+    min-height: 120px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 16px;
+
+    font-family: "WildexFont";
+    font-size: 18px;
+
+    line-height: 1.1;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,0.3);
+}
+
+.discover-icon {
+    margin-bottom: 8px;
+
+    font-family: sans-serif;
+    font-size: 38px;
+
+    -webkit-text-stroke: 0;
+}
+
+
+/* =========================================================
+   OLD CATEGORY BUTTONS
+   ========================================================= */
+
+#discovermammal,
+#discoverbirds,
+#discoverinsects,
+#discoverreptiles,
+#discoveramphibians,
+#discoverfish {
+    display: block;
+
+    width: fit-content;
+    max-width: 92%;
+
+    margin: 20px auto;
+    padding: 11px 20px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 10px;
+
+    font-family: "WildexFont";
+    font-size: 19px;
+
+    line-height: 1.1;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 4px 0 rgba(0,0,0,0.3);
+}
+
+
+/* =========================================================
+   ANIMAL LISTS
+   ========================================================= */
+
+#mammaltitle,
+#alltitle {
+    width: 94%;
+    max-width: 800px;
+
+    margin: 30px auto;
+
+    font-family: "WildexFont";
+    font-size: clamp(38px, 10vw, 62px);
+    font-weight: normal;
+
+    line-height: 1;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 4px 0 #000000,
+        0 7px 12px rgba(0,0,0,0.4);
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.animal-search {
+    width: 85%;
+    max-width: 500px;
+
+    margin: 20px auto 30px;
+}
+
+#mammalsSearch,
+#birdsSearch,
+#allSearch {
+    display: block;
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    background: rgba(245,240,210,0.95);
+
+    color: #103c20;
+
+    border: 3px solid #000000;
+    border-radius: 15px;
+
+    outline: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,0.25);
+}
+
+#mammalsSearch::placeholder,
+#birdsSearch::placeholder,
+#allSearch::placeholder {
+    color: #103c20;
+    opacity: 0.65;
+}
+
+
+/* =========================================================
+   ANIMAL BUTTONS
+   ========================================================= */
+
+.animal-button,
+#squirrel,
+#muntjac,
+#fox,
+#hedgehog,
+#rabbit,
+#badger,
+#roedeer,
+#pipistrelle,
+#woodmouse,
+#brownrat {
+    display: block;
+
+    width: 90%;
+    max-width: 600px;
+
+    min-height: 60px;
+
+    margin: 15px auto;
+    padding: 14px 20px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 15px;
+
+    font-family: "WildexFont";
+    font-size: 20px;
+
+    line-height: 1.1;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,0.25);
+}
+
+
+/* =========================================================
+   ALL WILDLIFE
+   ========================================================= */
+
+#allsubtitle {
+    width: 92%;
+    max-width: 700px;
+
+    margin: -15px auto 25px;
+    padding: 0 10px;
+
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+    text-shadow:
+        0 2px 5px rgba(0,0,0,0.5);
+}
+
+#animal-list {
+    width: 90%;
+    max-width: 600px;
+
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+#animal-list .animal-button {
+    width: 100%;
+    margin: 14px 0;
+}
+
+
+/* =========================================================
+   INDIVIDUAL ANIMAL
+   ========================================================= */
+
+#animalname,
+#scientificname {
+    width: 94%;
+    max-width: 900px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    font-family: "WildexFont";
+
+    line-height: 1.05;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 4px 0 #000000,
+        0 7px 12px rgba(0,0,0,0.4);
+}
+
+#animalname {
+    margin-top: 30px;
+    margin-bottom: 25px;
+
+    font-size: clamp(34px, 8vw, 70px);
+}
+
+#scientificname {
+    margin-top: 15px;
+    margin-bottom: 35px;
+
+    font-size: clamp(20px, 5vw, 40px);
+}
+
+
+/* =========================================================
+   ANIMAL IMAGE
+   ========================================================= */
+
+#animalimage {
+    display: block;
+
+    width: 90%;
+    max-width: 600px;
+
+    height: auto;
+
+    margin: 20px auto 40px;
+
+    border: 4px solid #000000;
+    border-radius: 20px;
+
+    box-shadow:
+        8px 8px 0 #8da66f;
+}
+
+
+/* =========================================================
+   ANIMAL INFORMATION
+   ========================================================= */
+
+.animal-section {
+    width: 85%;
+    max-width: 600px;
+
+    margin: 30px auto;
+    padding: 25px;
+
+    background: #f4f0d5;
+
+    color: #103c20;
+
+    border: 4px solid #000000;
+    border-radius: 20px;
+
+    box-shadow:
+        8px 8px 0 #8da66f;
+}
+
+.animal-section h2 {
+    margin: 0 0 20px;
+
+    color: #103c20;
+
+    font-family: "WildexFont";
+    font-size: 32px;
+
+    line-height: 1.05;
+
+    text-align: center;
+
+    -webkit-text-stroke: 1px #000000;
+
+    text-shadow: none;
+}
+
+.animal-section p {
+    margin: 0;
+
+    color: #103c20;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+
+    line-height: 1.6;
+}
+
+#identificationtitle {
+    width: 95%;
+
+    margin: 0 auto 15px;
+
+    font-family: "WildexFont";
+    font-size: clamp(25px, 6vw, 35px);
+
+    line-height: 1.1;
+
+    text-align: center;
+
+    -webkit-text-stroke: 2px #000000;
+}
+
+
+/* =========================================================
+   FEATURED WILDLIFE
+   ========================================================= */
+
+#featuredtitle {
+    width: 94%;
+    max-width: 700px;
+
+    margin: 42px auto 25px;
+    padding: 0 5px;
+
+    font-family: "WildexFont";
+    font-size: clamp(27px, 7vw, 45px);
+    font-weight: normal;
+
+    line-height: 1;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 4px 0 #000000,
+        0 7px 10px rgba(0,0,0,0.4);
+}
+
+#featuredcontainer {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+
+    width: 90%;
+    max-width: 650px;
+
+    margin: 0 auto 50px;
+}
+
+.featured-card {
+    min-height: 150px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 4px solid #000000;
+    border-radius: 20px;
+
+    font-family: "WildexFont";
+    font-size: 20px;
+
+    line-height: 1.1;
+
+    text-align: center;
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 7px 0 rgba(0,0,0,0.25);
+}
+
+.featured-icon {
+    margin-bottom: 12px;
+
+    font-family: sans-serif;
+    font-size: 48px;
+
+    -webkit-text-stroke: 0;
+}
+
+
+/* =========================================================
+   SCAN PAGE
+   ========================================================= */
+
+#cameraBox {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 0 15px;
+
+    text-align: center;
+}
+
+.camera-header {
+    margin: 10px auto 20px;
+
+    text-align: center;
+}
+
+.camera-header h2 {
+    margin: 0 0 8px;
+
+    font-family: "WildexFont";
+    font-size: clamp(28px, 7vw, 45px);
+
+    line-height: 1;
+
+    -webkit-text-stroke: 2px #000000;
+}
+
+.camera-header p {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 4.5vw, 24px);
+
+    line-height: 1.2;
+
+    -webkit-text-stroke: 1px #000000;
+}
+
+
+/* =========================================================
+   CAMERA
+   ========================================================= */
+
+.camera-frame {
+    position: relative;
+
+    width: 100%;
+    height: min(65vh, 650px);
+    min-height: 380px;
+
+    overflow: hidden;
+
+    background: #000000;
+
+    border: 8px solid #111111;
+    border-radius: 28px;
+
+    box-shadow:
+        0 7px 0 rgba(0,0,0,0.45),
+        inset 0 0 0 3px #151515;
+}
+
+.camera-frame video,
+#camera {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    background: #000000;
+}
+
+
+/* =========================================================
+   VIEWFINDER
+   ========================================================= */
+
+.viewfinder {
+    position: absolute;
+
+    inset: 28px;
+
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    border-color: #ffffff;
+    border-style: solid;
+}
+
+.corner.top-left {
+    top: 0;
+    left: 0;
+
+    border-width: 8px 0 0 8px;
+}
+
+.corner.top-right {
+    top: 0;
+    right: 0;
+
+    border-width: 8px 8px 0 0;
+}
+
+.corner.bottom-left {
+    bottom: 0;
+    left: 0;
+
+    border-width: 0 0 8px 8px;
+}
+
+.corner.bottom-right {
+    bottom: 0;
+    right: 0;
+
+    border-width: 0 8px 8px 0;
+}
+
+
+/* =========================================================
+   CAMERA TIP
+   ========================================================= */
+
+.camera-tip {
+    position: absolute;
+
+    bottom: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    padding: 8px 12px;
+
+    background: rgba(0,0,0,0.55);
+
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+
+    line-height: 1.25;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   CAMERA CONTROLS
+   ========================================================= */
+
+.camera-controls {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: 25px auto 0;
+    padding: 0 10px;
+}
+
+.camera-control {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 85px;
+
+    background: transparent;
+    border: none;
+
+    color: #ffffff;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+
+    text-align: center;
+}
+
+.camera-control-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 8px;
+
+    background: rgba(0,70,30,0.85);
+
+    border: 3px solid #000000;
+    border-radius: 18px;
+
+    font-size: 32px;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,0.3);
+}
+
+
+/* =========================================================
+   TAKE PHOTO
+   ========================================================= */
+
+.take-photo-button {
+    width: 145px;
+    height: 145px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 7px solid #6b3d1c;
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #b9783d 0px,
+            #9b5728 5px,
+            #b9783d 10px,
+            #87451f 16px,
+            #b9783d 22px
+        );
+
+    color: #ffffff;
+
+    font-size: 55px;
+
+    box-shadow:
+        0 8px 0 #3d2110,
+        inset 0 0 0 4px rgba(255,255,255,0.15);
+}
+
+.take-photo-button span {
+    margin-top: 2px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   SCAN RESULT
+   ========================================================= */
+
+#scanResult {
+    width: 90%;
+    max-width: 600px;
+
+    margin: 30px auto;
+
+    text-align: center;
+}
+
+#scanImage {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    height: auto;
+
+    margin: 20px auto;
+
+    border: 4px solid #000000;
+    border-radius: 20px;
+
+    box-shadow:
+        8px 8px 0 #8da66f;
+}
+
+#scanStatus,
+#animalName {
+    font-family: "WildexFont";
+
+    color: #ffffff;
+
+    text-align: center;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+}
+
+#animalName {
+    font-size: clamp(30px, 7vw, 55px);
+    line-height: 1.05;
+}
+
+#animalConfidence {
+    color: #ffffff;
+    font-size: 18px;
+    text-align: center;
+}
+
+#scanAgain {
+    display: block;
+
+    margin: 25px auto;
+    padding: 12px 22px;
+
+    background: #103c20;
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 12px;
+
+    font-family: "WildexFont";
+    font-size: 18px;
+
+    -webkit-text-stroke: 1px #000000;
+}
+
+
+/* =========================================================
+   MY WILDEX
+   ========================================================= */
+
+.mywildex-header {
+    position: relative;
+
+    width: 100%;
+    min-height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 5px;
+    padding: 0 75px;
+}
+
+.mywildex-header h1 {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: "WildexFont";
+    font-size: clamp(40px, 11vw, 75px);
+
+    line-height: 0.95;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 4px 0 #000000,
+        0 7px 12px rgba(0,0,0,0.4);
+}
+
+.mywildex-header .round-nav {
+    position: absolute;
+
+    top: 35px;
+
+    z-index: 10;
+}
+
+.mywildex-header .round-nav:first-child {
+    left: 18px;
+}
+
+.mywildex-header .help-button {
+    right: 18px;
+}
+
+
+/* =========================================================
+   MY WILDEX INTRO
+   ========================================================= */
+
+.mywildex-intro {
+    width: 90%;
+    max-width: 600px;
+
+    margin: 0 auto 30px;
+
+    text-align: center;
+}
+
+.mywildex-intro h2 {
+    margin: 0 0 12px;
+
+    font-family: "WildexFont";
+    font-size: clamp(27px, 7vw, 42px);
+
+    line-height: 1;
+
+    -webkit-text-stroke: 2px #000000;
+}
+
+.mywildex-intro p {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+
+    line-height: 1.4;
+
+    text-shadow:
+        0 2px 4px rgba(0,0,0,0.6);
+}
+
+
+/* =========================================================
+   EMPTY WILDEX
+   ========================================================= */
+
+.empty-wildex {
+    width: 85%;
+    max-width: 500px;
+
+    margin: 50px auto;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(16,60,32,0.9);
+
+    border: 4px solid #000000;
+    border-radius: 25px;
+
+    box-shadow:
+        0 8px 0 rgba(0,0,0,0.35);
+}
+
+.empty-icon {
+    font-size: 60px;
+}
+
+.empty-wildex h2 {
+    margin: 5px 0 15px;
+
+    font-size: 28px;
+
+    -webkit-text-stroke: 2px #000000;
+}
+
+.empty-wildex p {
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   WILDEX ACTION
+   ========================================================= */
+
+.wildex-action {
+    display: inline-block;
+
+    padding: 15px 25px;
+
+    background:
+        linear-gradient(
+            #0b6338,
+            #064b29
+        );
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 15px;
+
+    font-family: "WildexFont";
+    font-size: 18px;
+
+    text-decoration: none;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 5px 0 #052b18;
+}
+
+
+/* =========================================================
+   WILDEX GRID
+   ========================================================= */
+
+.wildex-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+
+    width: 92%;
+    max-width: 700px;
+
+    margin: 0 auto 40px;
+}
+
+.wildex-card {
+    overflow: hidden;
+
+    background: rgba(16,60,32,0.94);
+
+    border: 4px solid #000000;
+    border-radius: 18px;
+
+    box-shadow:
+        0 6px 0 rgba(0,0,0,0.35);
+}
+
+.wildex-card img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+}
+
+.wildex-card-info {
+    padding: 12px;
+}
+
+.wildex-date,
+.wildex-status {
+    font-family: "WildexFont";
+}
+
+.wildex-date {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+}
+
+.wildex-location {
+    margin: 0 0 8px;
+
+    color: #d9ead3;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    line-height: 1.3;
+}
+
+.wildex-status {
+    margin: 0;
+
+    color: #b9e8c6;
+
+    font-size: 12px;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   CLEAR WILDEX
+   ========================================================= */
+
+.clear-wildex {
+    display: block;
+
+    margin: 20px auto 50px;
+    padding: 12px 20px;
+
+    background: rgba(90,25,20,0.9);
+
+    color: #ffffff;
+
+    border: 3px solid #000000;
+    border-radius: 12px;
+
+    font-family: "WildexFont";
+    font-size: 15px;
+
+    -webkit-text-stroke: 1px #000000;
+
+    box-shadow:
+        0 4px 0 rgba(0,0,0,0.35);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    /* HOME */
+
+    body > h1 {
+        width: 100%;
+
+        margin-top: 42px;
+        padding: 0 4px;
+
+        font-size: 17vw;
+
+        -webkit-text-stroke: 2px #000000;
+    }
+
+    body > h3 {
+        width: 100%;
+
+        padding: 0 10px;
+
+        font-size: 24px;
+    }
+
+
+    #discover,
+    #scan,
+    #mywildex {
+        width: 84%;
+
+        padding: 19px 10px;
+
+        font-size: 1.65rem;
+    }
+
+
+    /* DISCOVERY */
+
+    #discovertitle {
+        width: 96%;
+
+        font-size: 12vw;
+    }
+
+    #discoversubtitle {
+        width: 94%;
+
+        font-size: 20px;
+    }
+
+
+    .discover-grid {
+        grid-template-columns: 1fr;
+
+        width: 88%;
+    }
+
+
+    /* FEATURED */
+
+    #featuredtitle {
+        width: 96%;
+
+        font-size: 8vw;
+
+        line-height: 1;
+    }
+
+    #featuredcontainer {
+        grid-template-columns: 1fr;
+
+        width: 92%;
+    }
+
+
+    /* CAMERA */
+
+    .camera-frame {
+        height: 58vh;
+        min-height: 350px;
+
+        border-width: 7px;
+        border-radius: 24px;
+    }
+
+    .viewfinder {
+        inset: 22px;
+    }
+
+    .corner {
+        width: 48px;
+        height: 48px;
+    }
+
+    .camera-controls {
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .camera-control-icon {
+        width: 62px;
+        height: 62px;
+    }
+
+    .take-photo-button {
+        width: 125px;
+        height: 125px;
+
+        font-size: 45px;
+
+        border-width: 6px;
+    }
+
+    .take-photo-button span {
+        font-size: 15px;
+    }
+
+
+    /* MY WILDEX */
+
+    .mywildex-header {
+        min-height: 125px;
+
+        padding: 0 62px;
+    }
+
+    .mywildex-header h1 {
+        font-size: 11vw;
+
+        -webkit-text-stroke: 2px #000000;
+    }
+
+    .mywildex-header .round-nav {
+        width: 52px;
+        height: 52px;
+
+        top: 28px;
+
+        font-size: 27px;
+    }
+
+    .mywildex-header .round-nav:first-child {
+        left: 10px;
+    }
+
+    .mywildex-header .help-button {
+        right: 10px;
+    }
+
+    .mywildex-intro h2 {
+        font-size: 30px;
+    }
+
+    .mywildex-intro p {
+        font-size: 17px;
+    }
+
+
+    .wildex-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        width: 94%;
+        gap: 12px;
+    }
+
+    .wildex-card {
+        border-width: 3px;
+        border-radius: 15px;
+    }
+
+    .wildex-card-info {
+        padding: 9px;
+    }
+
+    .wildex-date {
+        font-size: 11px;
+    }
+
+    .wildex-location {
+        font-size: 12px;
+    }
+
+    .wildex-status {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    body > h1 {
+        font-size: 16vw;
+    }
+
+    body > h3 {
+        font-size: 21px;
+    }
+
+    #discover,
+    #scan,
+    #mywildex {
+        width: 88%;
+    }
+
+    .mywildex-header {
+        padding: 0 55px;
+    }
+
+    .mywildex-header h1 {
+        font-size: 10.5vw;
+    }
+
+    .mywildex-header .round-nav {
+        width: 48px;
+        height: 48px;
+
+        font-size: 24px;
+    }
+
+    .mywildex-header .round-nav:first-child {
+        left: 7px;
+    }
+
+    .mywildex-header .help-button {
+        right: 7px;
+    }
+
+    .camera-frame {
+        min-height: 320px;
+        height: 55vh;
+    }
+
+    .take-photo-button {
+        width: 110px;
+        height: 110px;
+
+        font-size: 40px;
+    }
+
+    .camera-control-icon {
+        width: 55px;
+        height: 55px;
+
+        font-size: 26px;
+    }
+}
+  /* =========================================================
+   HOME PAGE — FINAL LOGO FIX
+   ========================================================= */
+
+/* Home page WILDEX logo */
+h1:not(#discovertitle):not(#mammaltitle):not(#alltitle):not(#animalname):not(#featuredtitle) {
+    display: block;
+
+    width: 100% !important;
+
+    margin: 45px auto 0 !important;
+    padding: 0 !important;
+
+    font-family: "WildexFont" !important;
+    font-weight: normal !important;
+
+    font-size: clamp(55px, 14vw, 95px) !important;
+
+    line-height: 0.95 !important;
+
+    text-align: center !important;
+
+    color: #ffffff !important;
+
+    -webkit-text-stroke: 4px #000000 !important;
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 5px 0 #000000,
+        0 9px 15px rgba(0, 0, 0, 0.45);
+
+    position: relative !important;
+
+    left: auto !important;
+    right: auto !important;
+
+    transform: none !important;
+}
+
+
+/* Home page tagline */
+h3 {
+    text-align: center;
+}
+
+
+/* Don't affect My WILDEX header */
+.mywildex-header h1 {
+    width: 100% !important;
+    text-align: center !important;
+}
+
+
+/* =========================================================
+   HOME MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    h1:not(#discovertitle):not(#mammaltitle):not(#alltitle):not(#animalname):not(#featuredtitle) {
+        width: 100% !important;
+
+        margin: 42px auto 0 !important;
+        padding: 0 4px !important;
+
+        font-family: "WildexFont" !important;
+
+        font-size: 17vw !important;
+
+        text-align: center !important;
+
+        -webkit-text-stroke: 2px #000000 !important;
+
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+    }
+
+    body h3 {
+        width: 100% !important;
+
+        margin-left: auto !important;
+        margin-right: auto !important;
+
+        text-align: center !important;
+    }
+}
+/* =========================================================
+   MY WILDEX — SMALL MOBILE TITLE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .mywildex-header {
+        width: 100% !important;
+        min-height: 115px !important;
+
+        padding: 0 55px !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        overflow: visible !important;
+    }
+
+    .mywildex-header h1 {
+        width: auto !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-family: "WildexFont" !important;
+
+        /* MUCH SMALLER */
+        font-size: 42px !important;
+
+        line-height: 1 !important;
+
+        text-align: center !important;
+
+        white-space: nowrap !important;
+
+        color: #ffffff !important;
+
+        -webkit-text-stroke: 2px #000000 !important;
+        paint-order: stroke fill !important;
+
+        text-shadow:
+            0 4px 0 #000000,
+            0 6px 10px rgba(0,0,0,0.4) !important;
+
+        position: relative !important;
+
+        left: auto !important;
+        right: auto !important;
+
+        transform: none !important;
+    }
+
+    /* BACK BUTTON */
+    .mywildex-header .round-nav:first-child {
+        position: absolute !important;
+
+        left: 8px !important;
+        top: 28px !important;
+
+        width: 52px !important;
+        height: 52px !important;
+
+        z-index: 20 !important;
+    }
+
+    /* HELP BUTTON */
+    .mywildex-header .help-button {
+        position: absolute !important;
+
+        right: 8px !important;
+        top: 28px !important;
+
+        width: 52px !important;
+        height: 52px !important;
+
+        z-index: 20 !important;
+    }
+}
+
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .mywildex-header h1 {
+        font-size: 38px !important;
+    }
+
+}

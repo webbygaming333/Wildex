@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>WILDEX - Scan</title>
+
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+
+    <style>
+
+        /* =====================================================
+           WILDEX SCAN PAGE
+           ===================================================== */
+
+        #wildexScanPage {
+
+            width: 100%;
+            min-height: 100vh;
+
+            box-sizing: border-box;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            padding:
+                12px
+                12px
+                20px;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           TOP BAR
+           ===================================================== */
+
+        #wildexScanPage .scanTopBar {
+
+            width: 100%;
+            max-width: 700px;
+
+            display: grid;
+
+            grid-template-columns:
+                58px
+                1fr
+                58px;
+
+            align-items: center;
+
+            margin-bottom: 4px;
+        }
+
+
+        #wildexScanPage .scanTitle {
+
+            margin: 0;
+
+            text-align: center;
+
+            font-size: clamp(
+                2.8rem,
+                12vw,
+                5rem
+            );
+
+            line-height: 1;
+        }
+
+
+        /* =====================================================
+           WOOD BUTTONS
+           ===================================================== */
+
+        #wildexScanPage .woodButton {
+
+            width: 58px !important;
+            height: 58px !important;
+
+            min-width: 58px !important;
+            min-height: 58px !important;
+
+            padding: 0 !important;
+
+            border-radius: 50% !important;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            box-sizing: border-box;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 28px;
+
+            background:
+                repeating-radial-gradient(
+                    circle at 50% 50%,
+                    #e0b77c 0px,
+                    #e0b77c 6px,
+                    #b97d43 8px,
+                    #d6a66b 11px,
+                    #a96f38 14px,
+                    #e3ba7e 17px
+                ) !important;
+
+            border:
+                4px solid #86542e !important;
+
+            box-shadow:
+                0 4px 0 #68401f,
+                inset 0 0 0 2px
+                    rgba(255,255,255,0.25),
+                inset 0 0 12px
+                    rgba(80,40,10,0.25) !important;
+
+            text-shadow:
+                1px 2px 2px
+                rgba(0,0,0,0.7);
+
+            cursor: pointer;
+        }
+
+
+        #wildexScanPage .woodButton:active {
+
+            transform: scale(0.92);
+
+        }
+
+
+        /* =====================================================
+           CAMERA INTRO
+           ===================================================== */
+
+        #wildexScanPage .scanIntro {
+
+            width: 100%;
+
+            text-align: center;
+
+            margin-bottom: 10px;
+        }
+
+
+        #wildexScanPage .scanIntro h2 {
+
+            margin:
+                0 0 3px;
+
+            font-size:
+                clamp(
+                    1.7rem,
+                    7vw,
+                    2.7rem
+                );
+        }
+
+
+        #wildexScanPage .scanIntro p {
+
+            margin: 0;
+
+            color: white;
+
+            font-family: Georgia, serif;
+
+            font-size:
+                clamp(
+                    16px,
+                    4.5vw,
+                    20px
+                );
+        }
+
+
+        /* =====================================================
+           CAMERA FRAME
+           ===================================================== */
+
+        #wildexScanPage .cameraFrame {
+
+            position: relative;
+
+            width: 94% !important;
+
+            max-width: 650px !important;
+
+            height:
+                min(
+                    52vh,
+                    520px
+                ) !important;
+
+            min-height: 280px !important;
+
+            flex-shrink: 1;
+
+            background: #000;
+
+            border-radius: 28px;
+
+            border:
+                7px solid #171717;
+
+            box-shadow:
+                0 0 0 4px #555,
+                inset 0 0 0 3px #111;
+
+            overflow: hidden;
+
+            box-sizing: border-box;
+        }
+
+
+        #wildexScanPage #camera {
+
+            width: 100% !important;
+
+            height: 100% !important;
+
+            display: block;
+
+            object-fit: cover;
+
+            background: #000;
+        }
+
+
+        /* =====================================================
+           VIEWFINDER
+           ===================================================== */
+
+        #wildexScanPage .viewfinder {
+
+            position: absolute;
+
+            inset: 25px;
+
+            pointer-events: none;
+        }
+
+
+        #wildexScanPage .corner {
+
+            position: absolute;
+
+            width: 48px;
+
+            height: 48px;
+
+            border-color: #888;
+
+            border-style: solid;
+
+            opacity: 0.9;
+        }
+
+
+        #wildexScanPage .topLeft {
+
+            top: 0;
+            left: 0;
+
+            border-width:
+                6px 0 0 6px;
+        }
+
+
+        #wildexScanPage .topRight {
+
+            top: 0;
+            right: 0;
+
+            border-width:
+                6px 6px 0 0;
+        }
+
+
+        #wildexScanPage .bottomLeft {
+
+            bottom: 0;
+            left: 0;
+
+            border-width:
+                0 0 6px 6px;
+        }
+
+
+        #wildexScanPage .bottomRight {
+
+            bottom: 0;
+            right: 0;
+
+            border-width:
+                0 6px 6px 0;
+        }
+
+
+        /* =====================================================
+           CAMERA TIP
+           ===================================================== */
+
+        #wildexScanPage .cameraTip {
+
+            position: absolute;
+
+            bottom: 14px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            width: max-content;
+
+            max-width: 85%;
+
+            box-sizing: border-box;
+
+            padding:
+                7px 11px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(0,0,0,0.55);
+
+            color: white;
+
+            font-family: Georgia, serif;
+
+            font-size:
+                clamp(
+                    13px,
+                    3.5vw,
+                    17px
+                );
+
+            text-align: center;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           CONTROLS
+           ===================================================== */
+
+        #wildexScanPage .cameraControls {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            padding:
+                0 8px;
+
+            box-sizing: border-box;
+
+            margin-top: 12px;
+        }
+
+
+        #wildexScanPage .cameraControl {
+
+            width: 95px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 7px;
+
+            background: none !important;
+
+            border: none !important;
+
+            padding: 0 !important;
+
+            color: white;
+
+            font-family: Georgia, serif;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           SIDE BUTTONS
+           ===================================================== */
+
+        #wildexScanPage .sideButton {
+
+            width: 68px;
+
+            height: 68px;
+
+            border-radius: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(
+                    20,
+                    100,
+                    55,
+                    0.85
+                );
+
+            border:
+                3px solid
+                rgba(255,255,255,0.15);
+
+            box-shadow:
+                0 4px 0
+                rgba(0,0,0,0.25);
+
+            font-size: 30px;
+
+            color: white;
+        }
+
+
+        #wildexScanPage .cameraControl:active
+        .sideButton {
+
+            transform: scale(0.92);
+
+        }
+
+
+        /* =====================================================
+           TAKE PHOTO WOODEN BUTTON
+           ===================================================== */
+
+        #wildexScanPage .takePhotoButton {
+
+            width: 118px !important;
+
+            height: 118px !important;
+
+            border-radius: 50% !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            justify-content: center !important;
+
+            box-sizing: border-box;
+
+            background:
+                repeating-radial-gradient(
+                    circle at 50% 50%,
+                    #e2b87c 0px,
+                    #e2b87c 7px,
+                    #b8793f 9px,
+                    #d9a96d 12px,
+                    #a96d37 15px,
+                    #e4bd83 19px,
+                    #bd8248 22px
+                ) !important;
+
+            border:
+                6px solid #85532c !important;
+
+            box-shadow:
+                0 6px 0 #633c1e,
+                inset 0 0 0 2px
+                    rgba(255,255,255,0.3),
+                inset 0 0 18px
+                    rgba(80,40,10,0.25) !important;
+
+            font-size: 43px;
+
+            color: white;
+
+            text-shadow:
+                1px 2px 2px
+                rgba(0,0,0,0.6);
+
+            transition:
+                transform 0.1s;
+        }
+
+
+        #wildexScanPage
+        .cameraControl:active
+        .takePhotoButton {
+
+            transform: scale(0.91);
+
+        }
+
+
+        /* =====================================================
+           RESULT SCREEN
+           ===================================================== */
+
+        #wildexScanResult {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 999;
+
+            display: none;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            box-sizing: border-box;
+
+            overflow-y: auto;
+
+            padding:
+                25px 15px 40px;
+
+            background:
+                rgba(
+                    20,
+                    65,
+                    30,
+                    0.96
+                );
+        }
+
+
+        #wildexScanResult h2 {
+
+            margin:
+                5px 0 15px;
+
+        }
+
+
+        #wildexScanResult .savedTitle {
+
+            font-size:
+                clamp(
+                    2rem,
+                    9vw,
+                    3.5rem
+                );
+
+            margin:
+                10px 0 20px;
+        }
+
+
+        #wildexScanResult #scanImage {
+
+            width: 90%;
+
+            max-width: 500px;
+
+            max-height: 55vh;
+
+            object-fit: contain;
+
+            border-radius: 20px;
+
+            border:
+                5px solid #222;
+        }
+
+
+        #wildexScanResult #saveMessage {
+
+            color: white;
+
+            font-family: Georgia, serif;
+
+            font-size: 18px;
+
+            margin:
+                15px 0;
+        }
+
+
+        #wildexScanResult .resultButton {
+
+            padding:
+                13px 22px;
+
+            border-radius: 15px;
+
+            border: none;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            margin-top: 8px;
+        }
+
+
+        /* =====================================================
+           SMALL SCREENS
+           ===================================================== */
+
+        @media (max-height: 750px) {
+
+            #wildexScanPage {
+
+                padding-top: 7px;
+
+            }
+
+            #wildexScanPage .scanTitle {
+
+                font-size: 3rem;
+
+            }
+
+            #wildexScanPage .woodButton {
+
+                width: 50px !important;
+                height: 50px !important;
+
+                min-width: 50px !important;
+                min-height: 50px !important;
+
+            }
+
+            #wildexScanPage .cameraFrame {
+
+                height: 46vh !important;
+
+                min-height: 250px !important;
+
+            }
+
+            #wildexScanPage .takePhotoButton {
+
+                width: 100px !important;
+                height: 100px !important;
+
+            }
+
+            #wildexScanPage .sideButton {
+
+                width: 58px;
+                height: 58px;
+
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            #wildexScanPage .cameraTip {
+
+                white-space: normal;
+
+                width: 80%;
+
+            }
+
+            #wildexScanPage .cameraControl {
+
+                width: 85px;
+
+                font-size: 14px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SCAN PAGE
+     ===================================================== -->
+
+<div id="wildexScanPage">
+
+
+    <!-- TOP BAR -->
+
+    <div class="scanTopBar">
+
+        <a
+            href="index.html"
+            class="woodButton"
+            aria-label="Back"
+        >
+            ←
+        </a>
+
+
+        <h1 class="scanTitle">
+            SCAN
+        </h1>
+
+
+        <button
+            id="helpButton"
+            class="woodButton"
+            type="button"
+            aria-label="Help"
+        >
+            ?
+        </button>
+
+    </div>
+
+
+    <!-- INTRO -->
+
+    <div class="scanIntro">
+
+        <h2>
+            SCAN ANIMAL
+        </h2>
+
+        <p>
+            Take a clear photo of the animal
+        </p>
+
+    </div>
+
+
+    <!-- CAMERA -->
+
+    <div class="cameraFrame">
+
+        <video
+            id="camera"
+            autoplay
+            playsinline
+        ></video>
+
+
+        <!-- VIEWFINDER -->
+
+        <div class="viewfinder">
+
+            <div class="corner topLeft"></div>
+
+            <div class="corner topRight"></div>
+
+            <div class="corner bottomLeft"></div>
+
+            <div class="corner bottomRight"></div>
+
+        </div>
+
+
+        <!-- TIP -->
+
+        <div class="cameraTip">
+
+            🔦 Make sure your subject is in focus and well lit
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTROLS -->
+
+    <div class="cameraControls">
+
+
+        <!-- CANCEL -->
+
+        <button
+            id="cancelCamera"
+            class="cameraControl"
+            type="button"
+        >
+
+            <div class="sideButton">
+                ×
+            </div>
+
+            <span>
+                CANCEL
+            </span>
+
+        </button>
+
+
+        <!-- TAKE PHOTO -->
+
+        <button
+            id="takePhoto"
+            class="cameraControl"
+            type="button"
+        >
+
+            <div class="takePhotoButton">
+                📷
+            </div>
+
+            <span>
+                TAKE PHOTO
+            </span>
+
+        </button>
+
+
+        <!-- FLIP -->
+
+        <button
+            id="flipCamera"
+            class="cameraControl"
+            type="button"
+        >
+
+            <div class="sideButton">
+                🔄
+            </div>
+
+            <span>
+                FLIP
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     HIDDEN CANVAS
+     ===================================================== -->
+
+<canvas
+    id="canvas"
+    style="display:none;"
+></canvas>
+
+
+<!-- =====================================================
+     PHOTO SAVED SCREEN
+     ===================================================== -->
+
+<div id="wildexScanResult">
+
+
+    <h2>
+        PHOTO SAVED
+    </h2>
+
+
+    <img
+        id="scanImage"
+        alt="Wildex photograph"
+    >
+
+
+    <h1 class="savedTitle">
+        SAVED TO MY WILDEX
+    </h1>
+
+
+    <p id="saveMessage">
+        📍 Saving location...
+    </p>
+
+
+    <button
+        id="scanAgain"
+        class="resultButton"
+        type="button"
+    >
+        SCAN AGAIN
+    </button>
+
+
+    <a
+    href="mywildex.html"
+    class="resultButton"
+>
+    🌿 VIEW MY WILDEX
+    </a>
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   ELEMENTS
+   ===================================================== */
+
+const camera =
+    document.getElementById("camera");
+
+const canvas =
+    document.getElementById("canvas");
+
+const takePhoto =
+    document.getElementById("takePhoto");
+
+const cancelCamera =
+    document.getElementById("cancelCamera");
+
+const flipCamera =
+    document.getElementById("flipCamera");
+
+const scanAgain =
+    document.getElementById("scanAgain");
+
+const scanResult =
+    document.getElementById(
+        "wildexScanResult"
+    );
+
+const scanImage =
+    document.getElementById(
+        "scanImage"
+    );
+
+const saveMessage =
+    document.getElementById(
+        "saveMessage"
+    );
+
+const helpButton =
+    document.getElementById(
+        "helpButton"
+    );
+
+
+let cameraStream = null;
+
+let usingFrontCamera = false;
+
+
+/* =====================================================
+   START CAMERA
+   ===================================================== */
+
+async function startCamera() {
+
+    try {
+
+        /* Stop previous camera */
+
+        if (cameraStream) {
+
+            cameraStream
+                .getTracks()
+                .forEach(
+                    track => track.stop()
+                );
+
+        }
+
+
+        /* Open camera */
+
+        cameraStream =
+            await navigator
+                .mediaDevices
+                .getUserMedia({
+
+                    video: {
+
+                        facingMode:
+                            usingFrontCamera
+                                ? "user"
+                                : "environment"
+
+                    },
+
+                    audio: false
+
+                });
+
+
+        camera.srcObject =
+            cameraStream;
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "WILDEX CAMERA ERROR:",
+            error
+        );
+
+        alert(
+            "WILDEX could not access the camera."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   START CAMERA WHEN PAGE LOADS
+   ===================================================== */
+
+startCamera();
+
+
+/* =====================================================
+   FLIP CAMERA
+   ===================================================== */
+
+flipCamera.addEventListener(
+    "click",
+    async () => {
+
+        usingFrontCamera =
+            !usingFrontCamera;
+
+        await startCamera();
+
+    }
+);
+
+
+/* =====================================================
+   TAKE PHOTO
+   ===================================================== */
+
+takePhoto.addEventListener(
+    "click",
+    () => {
+
+        if (!cameraStream) {
+
+            return;
+
+        }
+
+
+        /* Make sure camera has loaded */
+
+        if (
+            camera.videoWidth === 0 ||
+            camera.videoHeight === 0
+        ) {
+
+            alert(
+                "Camera is not ready yet."
+            );
+
+            return;
+
+        }
+
+
+        /* Canvas size */
+
+        canvas.width =
+            camera.videoWidth;
+
+        canvas.height =
+            camera.videoHeight;
+
+
+        /* Draw camera image */
+
+        const context =
+            canvas.getContext("2d");
+
+
+        context.drawImage(
+            camera,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+
+        /* Convert to image */
+
+        const imageURL =
+            canvas.toDataURL(
+                "image/jpeg",
+                0.9
+            );
+
+
+        /* Stop camera */
+
+        stopCamera();
+
+
+        /* Show photograph */
+
+        scanImage.src =
+            imageURL;
+
+
+        scanResult.style.display =
+            "flex";
+
+
+        /* Save */
+
+        savePhoto(
+            imageURL
+        );
+
+    }
+);
+
+
+/* =====================================================
+   STOP CAMERA
+   ===================================================== */
+
+function stopCamera() {
+
+    if (!cameraStream) {
+
+        return;
+
+    }
+
+
+    cameraStream
+        .getTracks()
+        .forEach(
+            track => track.stop()
+        );
+
+
+    camera.srcObject =
+        null;
+
+    cameraStream =
+        null;
+
+}
+/* =====================================================
+   SAVE PHOTO
+   ===================================================== */
+
+function savePhoto(imageURL) {
+
+    const photo = {
+
+        /* PHOTO */
+
+        photo:
+            imageURL,
+
+        /* DATE + TIME */
+
+        date:
+            new Date().toISOString(),
+
+        /* LOCATION */
+
+        location:
+            null
+
+    };
+
+
+    /* =================================================
+       LOCATION MESSAGE
+       ================================================= */
+
+    saveMessage.textContent =
+        "📍 Getting location...";
+
+
+    /* =================================================
+       GET GPS LOCATION
+       ================================================= */
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(
+
+            /* SUCCESS */
+
+            position => {
+
+                const latitude =
+                    position.coords.latitude;
+
+                const longitude =
+                    position.coords.longitude;
+
+
+                /* =====================================
+                   TURN GPS INTO PLACE NAME
+                   ===================================== */
+
+                fetch(
+                    "https://api.bigdatacloud.net/data/reverse-geocode-client" +
+                    "?latitude=" + latitude +
+                    "&longitude=" + longitude +
+                    "&localityLanguage=en"
+                )
+
+                .then(
+                    response =>
+                        response.json()
+                )
+
+                .then(
+                    data => {
+
+                        photo.location =
+                            data.city ||
+                            data.locality ||
+                            data.principalSubdivision ||
+                            "Unknown location";
+
+
+                        saveToWildex(
+                            photo
+                        );
+
+                    }
+                )
+
+                .catch(
+                    error => {
+
+                        console.log(
+                            "Reverse geocoding failed:",
+                            error
+                        );
+
+
+                        /* Keep GPS as backup */
+
+                        photo.location = {
+
+                            latitude:
+                                latitude,
+
+                            longitude:
+                                longitude
+
+                        };
+
+
+                        saveToWildex(
+                            photo
+                        );
+
+                    }
+                );
+
+            },
+
+
+            /* FAILED / DENIED */
+
+            error => {
+
+                console.log(
+                    "WILDEX location unavailable:",
+                    error
+                );
+
+
+                saveToWildex(
+                    photo
+                );
+
+            },
+
+
+            /* GPS OPTIONS */
+
+            {
+
+                enableHighAccuracy:
+                    true,
+
+                timeout:
+                    10000,
+
+                maximumAge:
+                    0
+
+            }
+
+        );
+
+    }
+
+
+    /* =================================================
+       GPS NOT AVAILABLE
+       ================================================= */
+
+    else {
+
+        saveToWildex(
+            photo
+        );
+
+    }
+
+}
+
+ 
+
+
+/* =====================================================
+   SAVE TO LOCAL WILDEX DATABASE
+   ===================================================== */
+
+function saveToWildex(photo) {
+
+
+    let photos = [];
+
+
+    try {
+
+        photos =
+            JSON.parse(
+                localStorage.getItem(
+                    "wildexPhotos"
+                )
+            ) || [];
+
+    }
+
+    catch (error) {
+
+        photos = [];
+
+    }
+
+
+    photos.push(
+        photo
+    );
+
+
+    localStorage.setItem(
+
+        "wildexPhotos",
+
+        JSON.stringify(
+            photos
+        )
+
+    );
+
+
+    /* Location message */
+
+    if (
+        photo.location
+    ) {
+
+        saveMessage.textContent =
+            "📍 Location saved";
+
+    }
+
+    else {
+
+        saveMessage.textContent =
+            "📍 Location unavailable";
+
+    }
+
+}
+
+
+/* =====================================================
+   CANCEL
+   ===================================================== */
+
+cancelCamera.addEventListener(
+    "click",
+    () => {
+
+        stopCamera();
+
+        window.location.href =
+            "index.html";
+
+    }
+);
+
+
+/* =====================================================
+   SCAN AGAIN
+   ===================================================== */
+
+scanAgain.addEventListener(
+    "click",
+    () => {
+
+        scanResult.style.display =
+            "none";
+
+        startCamera();
+
+    }
+);
+
+
+/* =====================================================
+   HELP
+   ===================================================== */
+
+helpButton.addEventListener(
+    "click",
+    () => {
+
+        alert(
+
+            "📸 WILDEX SCAN\n\n" +
+
+            "Take a clear photograph " +
+            "of an animal you discover.\n\n" +
+
+            "Your photograph will be " +
+            "saved to My WILDEX along " +
+            "with the date and, if you " +
+            "allow it, your location.\n\n" +
+
+            "For now, use DISCOVER to " +
+            "compare your photograph " +
+            "with the animals in WILDEX."
+
+        );
+
+    }
+);
+
+
+/* =====================================================
+   CLEAN UP CAMERA IF LEAVING PAGE
+   ===================================================== */
+
+window.addEventListener(
+    "pagehide",
+    () => {
+
+        stopCamera();
+
+    }
+);
+
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+
+</html>

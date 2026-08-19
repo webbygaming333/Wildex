@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My WILDEX</title>
+
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+
+    <style>
+
+        /* =====================================================
+           WILDEX — MY WILDEX PAGE
+           ===================================================== */
+
+        .mx-page {
+            width: 100%;
+            min-height: 100vh;
+            padding: 15px 10px 60px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           HEADER
+           ===================================================== */
+
+        .mx-header {
+            position: relative;
+
+            width: 100%;
+            height: 115px;
+
+            margin: 0 auto 5px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .mx-title {
+            display: block;
+
+            width: auto;
+            max-width: calc(100% - 120px);
+
+            margin: 0;
+            padding: 0;
+
+            font-family: "WildexFont";
+
+            font-size: 42px;
+
+            line-height: 1;
+
+            text-align: center;
+
+            color: #ffffff;
+
+            white-space: nowrap;
+
+            -webkit-text-stroke: 2px #000000;
+
+            paint-order: stroke fill;
+
+            text-shadow:
+                0 5px 0 #000000,
+                0 8px 12px rgba(0,0,0,0.45);
+        }
+
+
+        /* =====================================================
+           WOODEN BUTTONS
+           ===================================================== */
+
+        .mx-nav {
+
+            position: absolute;
+
+            top: 50%;
+
+            width: 58px;
+            height: 58px;
+
+            margin: 0;
+
+            transform: translateY(-50%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-sizing: border-box;
+
+            border-radius: 50%;
+
+            border: 4px solid #86542e;
+
+            background:
+                repeating-radial-gradient(
+                    circle at 50% 50%,
+                    #e0b77c 0px,
+                    #e0b77c 6px,
+                    #b97d43 8px,
+                    #d6a66b 11px,
+                    #a96f38 14px,
+                    #e3ba7e 17px
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 28px;
+
+            box-shadow:
+                0 5px 0 #68401f,
+                inset 0 0 0 2px
+                rgba(255,255,255,0.25),
+                inset 0 0 12px
+                rgba(80,40,10,0.25);
+
+            text-shadow:
+                1px 2px 2px
+                rgba(0,0,0,0.7);
+
+            z-index: 20;
+        }
+
+
+        .mx-back {
+            left: 5px;
+        }
+
+
+        .mx-help {
+            right: 5px;
+        }
+
+
+        .mx-nav:active {
+            transform:
+                translateY(-50%)
+                scale(0.92);
+        }
+
+
+        /* =====================================================
+           INTRO
+           ===================================================== */
+
+        .mx-intro {
+
+            width: 100%;
+            max-width: 650px;
+
+            margin: 0 auto 35px;
+
+            text-align: center;
+        }
+
+
+        .mx-intro-title {
+
+            margin: 0 0 12px;
+
+            font-family: "WildexFont";
+
+            font-size: 30px;
+
+            line-height: 1.05;
+
+            color: white;
+
+            text-align: center;
+
+            -webkit-text-stroke: 2px #103c20;
+
+            paint-order: stroke fill;
+
+            text-shadow:
+                0 3px 5px
+                rgba(0,0,0,0.45);
+        }
+
+
+        .mx-intro-text {
+
+            width: 94%;
+
+            margin: 0 auto;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 19px;
+
+            line-height: 1.35;
+
+            color: white;
+
+            text-align: center;
+
+            text-shadow:
+                0 2px 4px
+                rgba(0,0,0,0.5);
+        }
+
+
+        /* =====================================================
+           EMPTY WILDEX
+           ===================================================== */
+
+        .mx-empty {
+
+            width: 92%;
+            max-width: 520px;
+
+            margin: 45px auto;
+
+            padding: 35px 20px;
+
+            box-sizing: border-box;
+
+            text-align: center;
+
+            background:
+                rgba(0,45,20,0.94);
+
+            border:
+                4px solid #315d3d;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 8px 0
+                rgba(0,0,0,0.35);
+        }
+
+
+        .mx-empty-icon {
+
+            font-size: 60px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .mx-empty-title {
+
+            margin: 0 0 15px;
+
+            font-family: "WildexFont";
+
+            font-size: 27px;
+
+            line-height: 1.15;
+
+            color: white;
+
+            -webkit-text-stroke: 1px #000000;
+        }
+
+
+        .mx-empty-text {
+
+            margin: 0 0 28px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 20px;
+
+            line-height: 1.35;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           SCAN BUTTON
+           ===================================================== */
+
+        .mx-scan {
+
+            display: inline-block;
+
+            padding: 15px 22px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #07552d,
+                    #064321
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            border:
+                4px solid #315d3d;
+
+            border-radius: 17px;
+
+            font-family: "WildexFont";
+
+            font-size: 18px;
+
+            -webkit-text-stroke: 1px #000000;
+
+            box-shadow:
+                0 5px 0
+                rgba(0,0,0,0.35);
+        }
+
+
+        /* =====================================================
+           DISCOVERY GRID
+           ===================================================== */
+
+        .mx-grid {
+
+            width: 92%;
+            max-width: 700px;
+
+            margin: 0 auto 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0,1fr));
+
+            gap: 18px;
+        }
+
+
+        /* =====================================================
+           DISCOVERY CARD
+           ===================================================== */
+
+        .mx-card {
+
+            overflow: hidden;
+
+            background:
+                rgba(0,45,20,0.94);
+
+            border:
+                4px solid #315d3d;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 7px 0
+                rgba(0,0,0,0.3);
+        }
+
+
+        .mx-card img {
+
+            display: block;
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            object-fit: cover;
+
+            background: #111;
+        }
+
+
+        .mx-card-info {
+
+            padding:
+                14px 13px 16px;
+        }
+
+
+        .mx-date {
+
+            margin: 0 0 8px;
+
+            font-family: "WildexFont";
+
+            font-size: 13px;
+
+            color: white;
+        }
+
+
+        .mx-location {
+
+            margin: 0 0 8px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 15px;
+
+            color: white;
+        }
+
+
+        .mx-status {
+
+            margin: 0;
+
+            font-family: "WildexFont";
+
+            font-size: 12px;
+
+            color: #b8d7b5;
+        }
+
+
+        /* =====================================================
+           CLEAR
+           ===================================================== */
+
+        .mx-clear {
+
+            display: block;
+
+            width: 85%;
+            max-width: 400px;
+
+            margin: 35px auto;
+
+            padding: 15px 20px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #9b4c32,
+                    #71301f
+                );
+
+            color: white;
+
+            border:
+                4px solid #a96445;
+
+            border-radius: 18px;
+
+            font-family: "WildexFont";
+
+            font-size: 18px;
+
+            -webkit-text-stroke: 1px #000000;
+
+            box-shadow:
+                0 5px 0 #4c2116;
+        }
+
+
+        /* =====================================================
+           PHONE
+           ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .mx-page {
+                padding:
+                    10px
+                    6px
+                    50px;
+            }
+
+
+            .mx-header {
+
+                height: 115px;
+
+                margin-bottom: 5px;
+            }
+
+
+            .mx-title {
+
+                max-width:
+                    calc(100% - 105px);
+
+                font-size: 38px;
+            }
+
+
+            .mx-nav {
+
+                width: 54px;
+                height: 54px;
+
+                font-size: 26px;
+            }
+
+
+            .mx-back {
+                left: 3px;
+            }
+
+
+            .mx-help {
+                right: 3px;
+            }
+
+
+            .mx-intro-title {
+                font-size: 29px;
+            }
+
+
+            .mx-intro-text {
+                font-size: 18px;
+            }
+
+
+            .mx-grid {
+
+                width: 92%;
+
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+            }
+
+
+            .mx-card img {
+
+                aspect-ratio: 4 / 3;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL PHONE
+           ===================================================== */
+
+        @media (max-width: 380px) {
+
+            .mx-header {
+                height: 105px;
+            }
+
+
+            .mx-title {
+
+                max-width:
+                    calc(100% - 95px);
+
+                font-size: 32px;
+            }
+
+
+            .mx-nav {
+
+                width: 50px;
+                height: 50px;
+
+                font-size: 24px;
+            }
+
+
+            .mx-intro-title {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="mx-page">
+
+
+    <!-- HEADER -->
+
+    <div class="mx-header">
+
+        <a
+            href="index.html"
+            class="mx-nav mx-back"
+            aria-label="Back"
+        >
+            ←
+        </a>
+
+
+        <div class="mx-title">
+    MY WILDEX
+        </div>
+
+
+        <a
+            href="#"
+            class="mx-nav mx-help"
+            aria-label="Help"
+        >
+            ?
+        </a>
+
+    </div>
+
+
+    <!-- INTRO -->
+
+    <div class="mx-intro">
+
+        <h2 class="mx-intro-title">
+            YOUR DISCOVERIES
+        </h2>
+
+        <p class="mx-intro-text">
+            Every creature you photograph with
+            WILDEX will appear here.
+        </p>
+
+    </div>
+
+
+    <!-- EMPTY -->
+
+    <div
+        id="emptyWildex"
+        class="mx-empty"
+    >
+
+        <div class="mx-empty-icon">
+            🌿
+        </div>
+
+        <h2 class="mx-empty-title">
+            YOUR WILDEX IS EMPTY
+        </h2>
+
+        <p class="mx-empty-text">
+            Go outside and find something wild!
+        </p>
+
+        <a
+            href="scan.html"
+            class="mx-scan"
+        >
+            📸 SCAN SOMETHING
+        </a>
+
+    </div>
+
+
+    <!-- DISCOVERIES -->
+
+    <div
+        id="wildexGrid"
+        class="mx-grid"
+    ></div>
+
+
+    <!-- CLEAR -->
+
+    <button
+        id="clearWildex"
+        class="mx-clear"
+        style="display:none;"
+    >
+        CLEAR MY WILDEX
+    </button>
+
+
+</div>
+
+
+<script>
+
+    const grid =
+        document.getElementById("wildexGrid");
+
+    const empty =
+        document.getElementById("emptyWildex");
+
+    const clear =
+        document.getElementById("clearWildex");
+
+
+    function loadWildex() {
+
+        let saved = [];
+
+        try {
+
+            saved = JSON.parse(
+                localStorage.getItem(
+                    "wildexPhotos"
+                ) || "[]"
+            );
+
+        } catch (error) {
+
+            console.error(error);
+
+            saved = [];
+        }
+
+
+        grid.innerHTML = "";
+
+
+        if (saved.length === 0) {
+
+            empty.style.display = "block";
+
+            clear.style.display = "none";
+
+            return;
+        }
+
+
+        empty.style.display = "none";
+
+        clear.style.display = "block";
+
+
+        [...saved].reverse().forEach(
+            entry => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "mx-card";
+
+
+                const image =
+                    document.createElement("img");
+
+
+                image.src =
+                    entry.photo ||
+                    entry.image ||
+                    entry.imageURL ||
+                    "";
+
+                image.alt =
+                    "WILDEX discovery";
+
+
+                image.onerror = () => {
+
+                    image.style.display =
+                        "none";
+                };
+
+
+                const info =
+                    document.createElement("div");
+
+                info.className =
+                    "mx-card-info";
+
+
+                const date =
+                    document.createElement("p");
+
+                date.className =
+                    "mx-date";
+
+
+                if (entry.date) {
+
+                    const d =
+                        new Date(entry.date);
+
+
+                    if (!isNaN(d.getTime())) {
+
+                        date.textContent =
+                            d.toLocaleString(
+                                "en-GB",
+                                {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                }
+                            );
+
+                    } else {
+
+                        date.textContent =
+                            entry.date;
+                    }
+
+                } else {
+
+                    date.textContent =
+                        "Date unknown";
+                }
+
+
+                const location =
+                    document.createElement("p");
+
+                location.className =
+                    "mx-location";
+
+
+                if (entry.location) {
+
+                    if (
+                        typeof entry.location ===
+                        "object"
+                    ) {
+
+                        const lat =
+                            Number(
+                                entry.location.latitude
+                            );
+
+                        const lon =
+                            Number(
+                                entry.location.longitude
+                            );
+
+
+                        if (
+                            !isNaN(lat) &&
+                            !isNaN(lon)
+                        ) {
+
+                            location.textContent =
+                                "📍 " +
+                                lat.toFixed(5) +
+                                ", " +
+                                lon.toFixed(5);
+
+                        } else {
+
+                            location.textContent =
+                                "📍 Location saved";
+                        }
+
+                    } else {
+
+                        location.textContent =
+                            "📍 " +
+                            entry.location;
+                    }
+
+                } else {
+
+                    location.textContent =
+                        "📍 Location unavailable";
+                }
+
+
+                const status =
+                    document.createElement("p");
+
+                status.className =
+                    "mx-status";
+
+                status.textContent =
+                    "🔎 NOT IDENTIFIED YET";
+
+
+                info.appendChild(date);
+                info.appendChild(location);
+                info.appendChild(status);
+
+
+                card.appendChild(image);
+                card.appendChild(info);
+
+
+                grid.appendChild(card);
+
+            }
+        );
+
+    }
+
+
+    /* CLEAR */
+
+    clear.addEventListener(
+        "click",
+        () => {
+
+            if (
+                !confirm(
+                    "Are you sure you want to delete ALL of your WILDEX discoveries?"
+                )
+            ) {
+                return;
+            }
+
+
+            localStorage.removeItem(
+                "wildexPhotos"
+            );
+
+            loadWildex();
+
+        }
+    );
+
+
+    /* HELP */
+
+    document
+        .querySelector(".mx-help")
+        .addEventListener(
+            "click",
+            event => {
+
+                event.preventDefault();
+
+                alert(
+                    "🌿 MY WILDEX\n\n" +
+                    "Every creature you photograph " +
+                    "with WILDEX is saved here.\n\n" +
+                    "Your discoveries store the " +
+                    "photograph, date and location."
+                );
+
+            }
+        );
+
+
+    /* START */
+
+    loadWildex();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+
+</html>

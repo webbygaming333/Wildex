@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WILDEX - Molluscs</title>
+
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+</head>
+
+<body>
+
+    <h1 id="mammaltitle">MOLLUSCS</h1>
+
+    <div class="animal-search">
+        <input
+            type="text"
+            id="molluscsSearch"
+            placeholder="Search molluscs..."
+        >
+    </div>
+
+    <div id="animal-list"></div>
+
+    <a href="discover.html" class="back-button">BACK</a>
+
+
+<script>
+
+let molluscs = {};
+
+async function loadMolluscs() {
+
+    const response = await fetch("animals.json");
+    const animals = await response.json();
+
+    molluscs = animals.molluscs || {};
+
+    displayMolluscs(molluscs);
+}
+
+
+function displayMolluscs(list) {
+
+    const container = document.getElementById("animal-list");
+
+    container.innerHTML = "";
+
+    Object.keys(list).forEach(key => {
+
+        const animal = list[key];
+
+        const button = document.createElement("a");
+
+        button.className = "animal-button";
+
+        button.href =
+            "animal.html?category=molluscs&animal=" + key;
+
+        button.textContent = animal.name;
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+document.getElementById("molluscsSearch").addEventListener("input", function() {
+
+    const search = this.value.toLowerCase();
+
+    const filtered = {};
+
+    Object.keys(molluscs).forEach(key => {
+
+        if (molluscs[key].name.toLowerCase().includes(search)) {
+            filtered[key] = molluscs[key];
+        }
+
+    });
+
+    displayMolluscs(filtered);
+
+});
+
+
+loadMolluscs();
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+</html>

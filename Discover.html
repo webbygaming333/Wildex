@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WILDEX - Discover</title>
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+</head>
+
+<body>
+
+    <h1 id="discovertitle">DISCOVERY</h1>
+
+    <p id="discoversubtitle">
+        Discover animals and bugs from around the world
+    </p>
+
+    <!-- ALL WILDLIFE -->
+
+    <a href="all.html" class="discover-all">
+        <span class="discover-icon">🌎</span>
+        <span>ALL WILDLIFE</span>
+        <small>Search the entire WILDEX database</small>
+    </a>
+</a>
+
+<!-- FEATURED WILDLIFE -->
+
+<h2 id="featuredtitle">🌟 FEATURED WILDLIFE</h2>
+<a href="animal.html?category=mammals&animal=fox" class="featured-card">
+    <span class="featured-icon">🦊</span>
+    <span>RED FOX</span>
+</a>
+
+<a href="animal.html?category=insects&animal=peacock_butterfly" class="featured-card">
+    <span class="featured-icon">🦋</span>
+    <span>PEACOCK BUTTERFLY</span>
+</a>
+
+<a href="animal.html?category=birds&animal=kingfisher" class="featured-card">
+    <span class="featured-icon">🐦</span>
+    <span>KINGFISHER</span>
+</a>
+
+<a href="animal.html?category=mammals&animal=capybara" class="featured-card">
+    <span class="featured-icon">🦫</span>
+    <span>CAPYBARA</span>
+</a>
+
+
+    <!-- EXPLORE BY GROUP -->
+
+    <h2 class="discover-heading">EXPLORE BY GROUP</h2>
+
+    <div class="discover-grid">
+
+        <a href="mammals.html" class="discover-card">
+            <span class="discover-icon">🐾</span>
+            <span>MAMMALS</span>
+        </a>
+
+        <a href="birds.html" class="discover-card">
+            <span class="discover-icon">🐦</span>
+            <span>BIRDS</span>
+        </a>
+
+        <a href="insects.html" class="discover-card">
+            <span class="discover-icon">🦋</span>
+            <span>INSECTS</span>
+        </a>
+
+        <a href="arachnids.html" class="discover-card">
+            <span class="discover-icon">🕷️</span>
+            <span>ARACHNIDS</span>
+        </a>
+
+        <a href="reptiles.html" class="discover-card">
+            <span class="discover-icon">🐍</span>
+            <span>REPTILES</span>
+        </a>
+
+        <a href="amphibians.html" class="discover-card">
+            <span class="discover-icon">🐸</span>
+            <span>AMPHIBIANS</span>
+        </a>
+
+        <a href="fish.html" class="discover-card">
+            <span class="discover-icon">🐟</span>
+            <span>FISH</span>
+        </a>
+
+        <a href="crustaceans.html" class="discover-card">
+            <span class="discover-icon">🦀</span>
+            <span>CRUSTACEANS</span>
+        </a>
+
+        <a href="molluscs.html" class="discover-card">
+            <span class="discover-icon">🐙</span>
+            <span>MOLLUSCS</span>
+        </a>
+
+        <a href="worms.html" class="discover-card">
+            <span class="discover-icon">🪱</span>
+            <span>WORMS</span>
+        </a>
+
+    </div>
+
+
+    <a href="index.html" class="back-button">← BACK</a>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+
+</html>

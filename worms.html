@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WILDEX - Worms</title>
+
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+</head>
+
+<body>
+
+    <h1 id="mammaltitle">WORMS</h1>
+
+    <div class="animal-search">
+        <input
+            type="text"
+            id="wormsSearch"
+            placeholder="Search worms..."
+        >
+    </div>
+
+    <div id="animal-list"></div>
+
+    <a href="discover.html" class="back-button">BACK</a>
+
+
+<script>
+
+let worms = {};
+
+async function loadWorms() {
+
+    const response = await fetch("animals.json");
+    const animals = await response.json();
+
+    worms = animals.worms || {};
+
+    displayWorms(worms);
+}
+
+
+function displayWorms(list) {
+
+    const container = document.getElementById("animal-list");
+
+    container.innerHTML = "";
+
+    Object.keys(list).forEach(key => {
+
+        const animal = list[key];
+
+        const button = document.createElement("a");
+
+        button.className = "animal-button";
+
+        button.href =
+            "animal.html?category=worms&animal=" + key;
+
+        button.textContent = animal.name;
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+document.getElementById("wormsSearch").addEventListener("input", function() {
+
+    const search = this.value.toLowerCase();
+
+    const filtered = {};
+
+    Object.keys(worms).forEach(key => {
+
+        if (worms[key].name.toLowerCase().includes(search)) {
+            filtered[key] = worms[key];
+        }
+
+    });
+
+    displayWorms(filtered);
+
+});
+
+
+loadWorms();
+
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>

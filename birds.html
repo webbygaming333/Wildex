@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WILDEX - Birds</title>
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+</head>
+
+<body>
+
+    <h1 id="birdstitle">BIRDS</h1>
+
+    <p class="category-subtitle">
+    Explore the birds in the WILDEX database
+    </p>
+
+    <div class="animal-search">
+        <input
+            type="text"
+            id="birdsSearch"
+            placeholder="Search birds..."
+        >
+    </div>
+
+    <div id="animal-list"></div>
+
+    <a href="index.html" class="back-button">BACK</a>
+
+
+    <script>
+
+        let animals = {};
+
+        const animalList =
+            document.getElementById("animal-list");
+
+        const searchBox =
+            document.getElementById("birdsSearch");
+
+
+        function displayAnimals(searchTerm = "") {
+
+            animalList.innerHTML = "";
+
+            const term =
+                searchTerm.toLowerCase().trim();
+
+
+            if (!animals.birds) {
+                animalList.innerHTML =
+                    "No bird data found 🐦";
+                return;
+            }
+
+
+            Object.keys(animals.birds).forEach(key => {
+
+                const animal =
+                    animals.birds[key];
+
+
+                const searchableText = (
+                    animal.name + " " +
+                    animal.scientificName + " " +
+                    animal.habitat + " " +
+                    animal.diet + " " +
+                    animal.identification
+                ).toLowerCase();
+
+
+                if (searchableText.includes(term)) {
+
+                    const button =
+                        document.createElement("button");
+
+                    button.className =
+                        "animal-button";
+
+                    button.textContent =
+                        animal.name;
+
+
+                    button.addEventListener("click", () => {
+
+                        window.location.href =
+                            "animal.html?category=" +
+                            encodeURIComponent("birds") +
+                            "&animal=" +
+                            encodeURIComponent(key);
+
+                    });
+
+
+                    animalList.appendChild(button);
+                }
+
+            });
+
+        }
+
+
+        fetch("animals.json")
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                animals = data;
+
+                displayAnimals();
+
+            })
+
+            .catch(error => {
+
+                animalList.innerHTML =
+                    "Could not load wildlife data 🐦";
+
+                console.error(error);
+
+            });
+
+
+        searchBox.addEventListener("input", () => {
+
+            displayAnimals(searchBox.value);
+
+        });
+
+    </script>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+
+</html>

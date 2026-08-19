@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WILDEX - Mammals</title>
+    <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052d14">
+</head>
+
+<body>
+
+    <h1 id="mammaltitle">MAMMALS</h1>
+
+    <div class="animal-search">
+        <input
+            type="text"
+            id="mammalsSearch"
+            placeholder="Search mammals..."
+        >
+    </div>
+
+    <div id="animal-list"></div>
+
+    <script>
+
+        let animals = {};
+
+        const animalList = document.getElementById("animal-list");
+        const searchBox = document.getElementById("mammalsSearch");
+
+        function displayAnimals(searchTerm = "") {
+
+            animalList.innerHTML = "";
+
+            Object.keys(animals).forEach(function(key) {
+
+                const animal = animals[key];
+
+                if (
+                    animal.name.toLowerCase().includes(
+                        searchTerm.toLowerCase()
+                    )
+                ) {
+
+                    const button = document.createElement("a");
+
+                    button.href = "animal.html?animal=" + key;
+
+                    button.className = "animal-button";
+
+                    button.textContent = animal.name.toUpperCase();
+
+                    animalList.appendChild(button);
+
+                }
+
+            });
+
+        }
+
+        searchBox.addEventListener("input", function() {
+
+            displayAnimals(this.value);
+
+        });
+
+
+        fetch("animals.json")
+
+            .then(function(response) {
+
+                if (!response.ok) {
+                    throw new Error("Could not load animals.json");
+                }
+
+                return response.json();
+
+            })
+
+            .then(function(data) {
+
+                animals = data.mammals;
+
+                displayAnimals();
+
+            })
+
+            .catch(function(error) {
+
+                animalList.innerHTML =
+                    "<p style='text-align:center; font-size:20px;'>" +
+                    "Could not load animal data 😭<br><br>" +
+                    error.message +
+                    "</p>";
+
+                console.error(error);
+
+            });
+
+    </script>
+
+    <a href="index.html" class="back-button">← BACK</a>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+
+</html>
